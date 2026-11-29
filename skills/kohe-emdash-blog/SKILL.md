@@ -19,8 +19,9 @@ Write grounded engineering blog posts for `tech.anti-pattern.co.jp` in `kohe` (`
 * **Tone**: `です・ます` base with candid engineer remarks and `※ 〜` side notes. Keep paragraphs short (2–4 lines) and use `##` / `###` headings plus Markdown tables for metrics or comparisons.
 * **No Horizontal Dividers (`---`)**: Do **not** insert `---` horizontal rules between sections in the article body—they render as noisy divider lines in EmDash. Let `##` / `###` headings separate sections cleanly.
 * **No AI Clichés or Unnatural Words**:
-  * Avoid stiff/bureaucratic terms such as `正本` (use `元データ`, `ビルド済み出力`, etc.).
-  * Strip typical AI-blog phrases: `結果から言うと`, `理由はシンプルで`, `今どきっぽい`, `〜と言った点`, `完遂できました`, `非常に軽量で`, `〜の心配もほぼありません`, `いかがでしょうか`, generic closing sign-offs (`引き続き〜をよろしくお願いします！`).
+  * Avoid stiff/bureaucratic or English-translated buzzwords such as `正本` (use `元データ`, `ビルド済み出力`, etc.), `契約のハブ` / `契約成果物` / `契約の軸` / `契約の土台`, `〜を貫く`, `一気通貫`, `決定的に` (use `毎回同じ内容で`), `不変のベースライン`, `指紋` (for hashes, just say `ハッシュ`), `構造化正規化`, `検証装置`.
+  * Avoid rhetorical AI contrast templates like `Xは手放しません。手放したのはYです` or `〜ではなく、〜です` overuse.
+  * Strip typical AI-blog phrases: `結果から言うと`, `理由はシンプルで`, `今どきっぽい`, `〜と言った点`, `完遂できました`, `非常に軽量で`, `〜の心配もほぼありません`, `いかがでしょうか`, generic closing sign-offs (`参考になれば幸いです`, `引き続き〜をよろしくお願いします！`).
 * **Quotes & Citations**: Quote primary official docs verbatim in `>` blockquotes with `— [Title](URL)`. Verify exact wording from the source page before quoting; never paraphrase inside `>`.
 * **Explain Trade-offs & Irregular Uses**: When using beta tooling or repurposing a service outside its textbook use case (e.g., `cf` CLI beta, or Cloudflare for SaaS used for single-subdomain routing instead of multi-tenant SaaS), explicitly contrast the standard use case with why it was chosen here.
 * **Optional Session-History Enrichment**: When drafting from a codebase or HTML deck, write the first draft strictly from primary files/reports first. Afterward, if the user wants extra context on *why* certain architecture decisions were made or real debugging episodes, inspect local CLI session histories (`~/.codex`, `~/.codex-work`, `~/.codex-third`, `~/.claude/projects`, `~/.claude-r/projects`) read-only and fold in verified, sanitized rationale—never fabricate experiences or numbers.
