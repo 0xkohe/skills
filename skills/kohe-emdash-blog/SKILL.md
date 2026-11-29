@@ -20,7 +20,7 @@ Write grounded engineering blog posts for `tech.anti-pattern.co.jp` in `kohe` (`
 * **No Horizontal Dividers (`---`)**: Do **not** insert `---` horizontal rules between sections in the article body—they render as noisy divider lines in EmDash. Let `##` / `###` headings separate sections cleanly.
 * **No AI Clichés or Unnatural Words**:
   * Avoid stiff/bureaucratic or English-translated buzzwords such as `正本` (use `元データ`, `ビルド済み出力`, etc.), `契約のハブ` / `契約成果物` / `契約の軸` / `契約の土台`, `〜を貫く`, `一気通貫`, `決定的に` (use `毎回同じ内容で`), `不変のベースライン`, `指紋` (for hashes, just say `ハッシュ`), `構造化正規化`, `検証装置`.
-  * Avoid rhetorical AI contrast templates like `Xは手放しません。手放したのはYです` or `〜ではなく、〜です` overuse.
+  * Avoid poetic/dramatic AI verbs (`手放す` / `手放した` / `手放さない`, `解放する`, `武器にする`, `加速させる`) and rhetorical contrast templates like `Xは手放しません。手放したのはYです` or `やめたのは〜だけで、〜は残しています`—write plain, direct factual statements instead.
   * Strip typical AI-blog phrases: `結果から言うと`, `理由はシンプルで`, `今どきっぽい`, `〜と言った点`, `完遂できました`, `非常に軽量で`, `〜の心配もほぼありません`, `いかがでしょうか`, generic closing sign-offs (`参考になれば幸いです`, `引き続き〜をよろしくお願いします！`).
 * **Quotes & Citations**: Quote primary official docs verbatim in `>` blockquotes with `— [Title](URL)`. Verify exact wording from the source page before quoting; never paraphrase inside `>`.
 * **Explain Trade-offs & Irregular Uses**: When using beta tooling or repurposing a service outside its textbook use case (e.g., `cf` CLI beta, or Cloudflare for SaaS used for single-subdomain routing instead of multi-tenant SaaS), explicitly contrast the standard use case with why it was chosen here.
@@ -39,7 +39,7 @@ Before saving or uploading, strip or generalize:
 * **Never use ASCII art inside fenced code blocks** for architecture/flow diagrams—EmDash renders a `Copy` button on code blocks.
 * **Architecture / Flow Diagrams (752px 1:1 Column-Matched Standard)**:
   * On `tech.anti-pattern.co.jp`, EmDash serves uploaded PNGs verbatim, and `.post-full-content` has an effective width of **`752px`** (`max-width: 760px; padding: 0 4px;`). Oversized trimmed PNGs (`2100–2500px`) trigger harsh non-integer browser downscaling (`0.30x–0.69x`) that blurs fine lines and shrinks `11px` text to `~7px`.
-  1. Design every HTML + SVG diagram at **exact logical width `752px`** (e.g. `padding: 20px 24px`, inner SVG `704px` wide) with an explicit height tailored to the layout (aim for balanced ~`1.2:1–1.7:1` aspect ratio, 1 message per diagram, max 2–3 columns, `overflow: hidden` on `html, body`).
+  1. Design every HTML + SVG diagram at **exact logical width `752px`** (e.g. `padding: 20px 24px`, inner SVG `704px` wide) with an explicit height tailored to the layout (aim for balanced ~`1.2:1–1.7:1` aspect ratio, 1 message per diagram, max 2–3 columns, `overflow: hidden` on `html, body`). For migration or refactoring articles, include a side-by-side **Before / After flow diagram** so readers immediately see what changed.
   2. Use readable typography at `752px` logical width: title `18–19px` bold, card/node headings `14–15px` bold, body/labels **minimum `12.5–13px`**, strokes `1.5–2px`.
   3. Render exact `1504px`-wide 2x full-color PNGs (exact `1:1` physical pixels on 2x Retina and exact `2:1` integer downscale on 1x displays) without horizontal trimming:
      ```bash
