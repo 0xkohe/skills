@@ -40,14 +40,14 @@ Before saving or uploading, strip or generalize:
 * **Architecture / Flow Diagrams (752px 1:1 Column-Matched Standard)**:
   * On `tech.anti-pattern.co.jp`, EmDash serves uploaded PNGs verbatim, and `.post-full-content` has an effective width of **`752px`** (`max-width: 760px; padding: 0 4px;`). Oversized trimmed PNGs (`2100–2500px`) trigger harsh non-integer browser downscaling (`0.30x–0.69x`) that blurs fine lines and shrinks `11px` text to `~7px`.
   1. Design every HTML + SVG diagram at **exact logical width `752px`** (e.g. `padding: 20px 24px`, inner SVG `704px` wide) with an explicit height tailored to the layout (aim for balanced ~`1.2:1–1.7:1` aspect ratio, 1 message per diagram, max 2–3 columns, `overflow: hidden` on `html, body`). For migration or refactoring articles, include a side-by-side **Before / After flow diagram** so readers immediately see what changed.
-  2. Use readable typography at `752px` logical width: title `18–19px` bold, card/node headings `14–15px` bold, body/labels **minimum `12.5–13px`**, strokes `1.5–2px`.
+  2. Use readable typography at `752px` logical width: title `18–19px` bold, card/node headings `15px` bold, body/labels **minimum `13.5px`** (`12.5px` only for footnotes like `※`), strokes `1.5–2px`. Treat `12.5px` as a floor for footnotes, not the default for card body text: packing multiple `12.5px` lines into 3 narrow columns looks thin and blurry when the 2x PNG is downscaled 2:1 for 1x displays. Keep each card to **3–4 short lines** and leave generous line spacing and whitespace instead of shrinking type or cramming in details.
   3. Render exact `1504px`-wide 2x full-color PNGs (exact `1:1` physical pixels on 2x Retina and exact `2:1` integer downscale on 1x displays) without horizontal trimming:
      ```bash
      google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars \
        --force-device-scale-factor=2 --window-size="752,<height>" \
        --screenshot=<out.png> file://<in.html>
      ```
-  4. Verify with `identify <out.png>` that width is `1504` and color type is full `8-bit sRGB` (not 64-color indexed colormap), then visually inspect every PNG with `read_file` to verify zero scrollbars, clipped labels, or overlaps.
+  4. Verify with `identify <out.png>` that width is `1504` and color type is full `8-bit sRGB` (not 64-color indexed colormap). Then **downscale the 2x PNG to `752px` width** (e.g., `magick <out.png> -resize 752x <check.png>`) and inspect it at actual display size, in addition to inspecting the native 2x PNG with `read_file`. A PNG can be exactly `1504px`, served verbatim by EmDash, and still look low-quality on the site if dense small text turns thin after the browser's 2:1 downscale; checking only the 1504px image misses this. Fix legibility in the diagram design (larger type, fewer lines, more spacing) rather than assuming upload compression. Verify zero scrollbars, clipped labels, or overlaps at both sizes.
 * **Cover Thumbnail (`featured_image`)**:
   1. Wait until the title and full article body are finalized.
   2. Feed the title and full Markdown body into `codex exec -s workspace-write` (use built-in `image_gen`; note current `codex exec` uses `-s workspace-write`, not `--full-auto`).
